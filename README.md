@@ -10,7 +10,11 @@ An implementation of [Efficient and Robust Seamless Parametrization](https://dl.
 
 ### Overview
 
-This method generates an approximately isometric seamless parameterization of an input triangle mesh that is suitable for high quality quad mesh extraction. This approach builds on the robust Penner-coordinate pipeline to enable scaling to large meshes with millions of faces, such as the highly detailed meshes produced by a 3D scanner. Retriangulation is often necessary to satisfy seamless constraints, so the initial mesh is intrinsically refined to produce an output mesh with a compatible parameterization.
+This method generates an approximately isometric seamless parameterization of an input triangle mesh. This high quality parametrization is suitable for key tasks in geometry processing, such as, e.g., high quality quad mesh extraction.
+
+This approach builds on the robust Penner-coordinate pipeline to enable scaling to large meshes with millions of faces, such as the highly detailed meshes produced by a 3D scanner, using a multiscale framework. Using a robust fine-to-coarse mapping, we (1) fit a cross-field on a mid-scale mesh and (2) solve for an initial feasible seamless parametrization on a coarse-scale mesh. The initial parametrization is then improved with a scalable optimization, while maintaining seamless constraints.
+
+Retriangulation is often necessary to satisfy seamless constraints, so the initial mesh is intrinsically refined to produce an output mesh with a compatible parameterization.
 
 ## Installation
 
@@ -27,7 +31,7 @@ make -j 4
 
 ## Usage
 
-The core parameterization method is `bin/parametrize_seamless`. This executable takes the following arguments:
+The core parameterization method is `bin/parametrize_scalable`. This executable takes the following arguments:
 
 |flag | description| default|
 | --- | --- | --- |
@@ -37,7 +41,7 @@ The core parameterization method is `bin/parametrize_seamless`. This executable 
 |`--symdir_json` | json specification for the optimization | `symdir.json` |
 |`--show_parameterization` | open viewer to see parameterization | `false`|
 
-The input mesh must be at the input path `<input>/<name>.obj`, and it must be a manifold surface with a single connected component.
+The input mesh must be a manifold surface with a single connected component.
 
 ### Library
 
