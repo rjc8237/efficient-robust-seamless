@@ -31,9 +31,10 @@ The core parameterization method is `bin/parametrize_seamless`. This executable 
 
 |flag | description| default|
 | --- | --- | --- |
-|`--name` | name of the mesh (without `.obj` suffix) | `none`|
-|`--input` | input directory with mesh | `./`|
+|`--mesh` | mesh to parametrize (supports `.obj` and PennerLib generated `.h5` mesh) | `none`|
+|`--use_field` | use field from file (supports `.ffield` and PennerLib generated `.h5` mesh with same base name as the mesh) | `false`|
 |`--output` | output directory for parameterized mesh | `./`|
+|`--symdir_json` | json specification for the optimization | `symdir.json` |
 |`--show_parameterization` | open viewer to see parameterization | `false`|
 
 The input mesh must be at the input path `<input>/<name>.obj`, and it must be a manifold surface with a single connected component.
